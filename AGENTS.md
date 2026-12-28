@@ -3,7 +3,7 @@
 This is Jonathan Urquiza's professional portfolio. Its primary audience is
 people interested in his professional experience, education, and skills.
 
-The project uses Next.js 14 with the App Router, React, TypeScript, Bootstrap,
+The project uses Next.js 15 with the App Router, React, TypeScript, Bootstrap,
 and Tailwind CSS. Preserve existing routes when improving the portfolio.
 
 The portfolio should work well across screen sizes, support Spanish and English,
