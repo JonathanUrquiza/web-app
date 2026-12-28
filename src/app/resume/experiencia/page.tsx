@@ -1,12 +1,5 @@
-'use client'
-import ExpHero from '@/components/expHero/ExpHero'
-import React from 'react'
+import { redirect } from 'next/navigation'
 
-export default function ExpContainer() {
-  return (
-    <>
-    <h1 className="visually-hidden">Experiencia Laboral — Jonathan Javier Urquiza</h1>
-    <ExpHero />
-    </>
-  )
+export default function ExperiencePage() {
+  redirect('/#experiencia')
 }

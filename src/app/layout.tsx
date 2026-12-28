@@ -4,19 +4,17 @@ import '@/styles/globals.css'
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 const inter = Inter({ subsets: ["latin"] });
-import NavbarContainer from "@/components/navbar/NavbarContainer";
-import FooterContainer from "@/components/footer/FooterContainer";
-import ThemeSwitcher from "@/components/ui/ThemeSwitcher/ThemeSwitcher";
+import SiteChrome from "@/components/SiteChrome";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DevUrWeb | Jonathan Urquiza — Desarrollador Frontend",
+    default: "Jonathan Urquiza | Frontend & SRE-NOC",
     template: "%s | DevUrWeb"
   },
-  description: "Portfolio de Jonathan Javier Urquiza, desarrollador web frontend en Buenos Aires, Argentina. Servicios de desarrollo web con Next.js, React y más.",
+  description: "Portfolio de Jonathan Javier Urquiza: experiencia en desarrollo frontend, operaciones SRE-NOC, observabilidad y automatización.",
   keywords: ['Next.js', 'React', 'JavaScript', 'TypeScript', 'desarrollador web', 'frontend', 'Buenos Aires', 'Argentina', 'portfolio', 'DevUrWeb'],
   authors: [{ name: 'Jonathan Javier Urquiza', url: 'https://www.linkedin.com/in/jonathan-urquiza-179a70119/' }],
   publisher: 'Jonathan Javier Urquiza',
@@ -63,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
       <head>
         {/* No-flash theme script: runs synchronously before first paint */}
         <script
@@ -73,10 +71,9 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
-        <NavbarContainer />
+        <SiteChrome position="before" />
         {children}
-        <FooterContainer />
-        <ThemeSwitcher />
+        <SiteChrome position="after" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}

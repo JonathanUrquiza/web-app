@@ -1,4 +1,13 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portfolio de Jonathan Urquiza
+
+Portfolio profesional desarrollado con Next.js, React y TypeScript.
+
+La portada presenta experiencia, formación y certificaciones en español e inglés.
+Los controles de idioma y tema claro/oscuro conservan la preferencia en el
+navegador. El contenido de la portada se mantiene en
+[`src/components/portfolio/content.ts`](src/components/portfolio/content.ts).
+Las páginas anteriores siguen disponibles desde el pie de la portada y mantienen
+su contenido original.
 
 ## Getting Started
 
@@ -16,7 +25,8 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+La portada se implementa en `src/components/portfolio/Portfolio.tsx` y sus
+estilos en `src/components/portfolio/Portfolio.module.css`.
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
