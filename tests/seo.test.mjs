@@ -69,3 +69,14 @@ test('portfolio pages have distinct titles and social descriptions', async () =>
   assert.equal(new Set(titles).size, pages.length);
   assert.equal(new Set(socialTitles).size, pages.length);
 });
+
+test('service links describe their destinations', async () => {
+  const html = (await readOutput('promociones.html')).replaceAll('<!-- -->', '');
+  for (const [path, name] of [
+    ['/promociones/front', 'Frontend Development'],
+    ['/promociones/back', 'Backend Development'],
+    ['/promociones/web', 'Web Completa']
+  ]) {
+    assert.ok(html.includes(`href="${path}">Ver precios de ${name}</a>`), path);
+  }
+});

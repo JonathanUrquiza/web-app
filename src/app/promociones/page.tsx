@@ -100,7 +100,7 @@ export default function PromocionesContainer() {
                   href={cat.href}
                   className={`btn btn-outline-${cat.color.replace('text-', '')} mt-auto w-100`}
                 >
-                  Ver precios y detalles
+                  Ver precios de {cat.title}
                 </Link>
               </div>
             </div>
