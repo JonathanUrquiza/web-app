@@ -2,8 +2,7 @@ import React from 'react'
 import 'bootstrap/dist/css/bootstrap.css'
 import type { Metadata } from 'next'
 import ResumeNav from '@/components/resumeNav/ResumeNav';
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+import { siteUrl } from '../site-url';
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -19,7 +18,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 2,
       "name": "Currículum",
-      "item": `${siteUrl}/resume`
+      "item": `${siteUrl}/#perfil`
     }
   ]
 };

@@ -2,10 +2,14 @@ import React from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import 'bootstrap/dist/css/bootstrap.css'
+import { socialMetadata } from '../social-metadata'
 
+const description = 'Servicios de desarrollo web, frontend y backend ofrecidos por Jonathan Javier Urquiza — DevUrWeb. Precios en ARS para el mercado argentino.'
 export const metadata: Metadata = {
-  title: 'Promociones | DevUrWeb',
-  description: 'Servicios de desarrollo web, frontend y backend ofrecidos por Jonathan Javier Urquiza — DevUrWeb. Precios en ARS para el mercado argentino.',
+  title: 'Promociones',
+  description,
+  alternates: { canonical: '/promociones' },
+  ...socialMetadata('Promociones', description, '/promociones'),
   robots: {
     index: true,
     follow: true

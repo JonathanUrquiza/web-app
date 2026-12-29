@@ -1,6 +1,15 @@
 import Dashboard from '@/components/desarrollo/dashboard/Dashboard'
 import React from 'react'
+import type { Metadata } from 'next'
+import { socialMetadata } from '../../social-metadata'
 
+const description = 'Dashboard de habilidades profesionales de Jonathan Urquiza.'
+export const metadata: Metadata = {
+  title: 'Habilidades',
+  description,
+  alternates: { canonical: '/resume/dashboard' },
+  ...socialMetadata('Habilidades', description, '/resume/dashboard', '/resume/opengraph-image')
+}
 
 export default function page() {
   return (

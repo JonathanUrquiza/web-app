@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { siteUrl } from '../site-url';
 
 export const alt = 'Proyectos Web — DevUrWeb';
 export const size = { width: 1200, height: 630 };
@@ -48,7 +49,7 @@ export default function Image() {
             border: '1px solid #334155',
           }}
         >
-          devurweb.website
+          {new URL(siteUrl).host}
         </div>
       </div>
     ),

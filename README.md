@@ -28,6 +28,21 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 La portada se implementa en `src/components/portfolio/Portfolio.tsx` y sus
 estilos en `src/components/portfolio/Portfolio.module.css`.
 
+## SEO y dominio público
+
+Las URL canónicas, los metadatos sociales, los datos estructurados y el sitemap
+usan `NEXT_PUBLIC_SITE_URL` durante la compilación. Si no está definida, se usa
+`https://devurweb.com.ar`. Para otro dominio, configurá la variable antes de
+compilar como un origen sin ruta; en producción debe usar HTTPS y no puede
+apuntar a localhost. Después de desplegar, verificá el sitemap y enviá
+`https://devurweb.com.ar/sitemap.xml` a Google Search Console.
+Para comprobar los metadatos generados, ejecutá `npm run build` y después
+`npm run test:seo` con la misma variable de entorno usada en la compilación.
+
+Las redirecciones de HTTP y del dominio `www` al dominio HTTPS preferido deben
+configurarse en la infraestructura que recibe esas solicitudes y verificarse
+después del despliegue. No se configuran mediante esta variable.
+
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
 ## Learn More

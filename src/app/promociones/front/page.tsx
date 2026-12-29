@@ -2,11 +2,14 @@ import React from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import 'bootstrap/dist/css/bootstrap.css'
+import { socialMetadata } from '../../social-metadata'
 
+const description = 'Servicios de desarrollo frontend: landing pages, sitios web y rediseños con React, Next.js y Tailwind CSS. Precios en ARS — Jonathan Javier Urquiza.'
 export const metadata: Metadata = {
   title: 'Frontend Development | DevUrWeb',
-  description:
-    'Servicios de desarrollo frontend: landing pages, sitios web y rediseños con React, Next.js y Tailwind CSS. Precios en ARS — Jonathan Javier Urquiza.',
+  description,
+  alternates: { canonical: '/promociones/front' },
+  ...socialMetadata('Frontend Development', description, '/promociones/front'),
   robots: {
     index: true,
     follow: true

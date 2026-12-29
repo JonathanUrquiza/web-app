@@ -2,8 +2,8 @@ import React from 'react'
 import 'bootstrap/dist/css/bootstrap.css'
 import type { Metadata } from 'next'
 import DevNavbar from '@/components/devNavbar/DevNavbar';
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+import { siteUrl } from '../site-url';
+import { socialMetadata } from '../social-metadata';
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -24,14 +24,13 @@ const breadcrumbSchema = {
   ]
 };
 
+const description = 'Proyectos y trabajos de desarrollo web frontend de Jonathan Javier Urquiza — DevUrWeb.';
+
 export const metadata: Metadata = {
   title: 'Portafolio',
-  description: 'Proyectos y trabajos de desarrollo web frontend de Jonathan Javier Urquiza — DevUrWeb.',
-  openGraph: {
-    title: 'Portafolio | DevUrWeb',
-    description: 'Proyectos y trabajos de desarrollo web frontend de Jonathan Javier Urquiza — DevUrWeb.',
-    type: 'website'
-  }
+  description,
+  alternates: { canonical: '/devweb' },
+  ...socialMetadata('Portafolio', description, '/devweb', '/devweb/opengraph-image')
 };
 
 export default function layout({

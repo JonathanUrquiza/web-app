@@ -3,10 +3,9 @@ import 'bootstrap/dist/css/bootstrap.css'
 import '@/styles/globals.css'
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { siteUrl } from './site-url';
 const inter = Inter({ subsets: ["latin"] });
 import SiteChrome from "@/components/SiteChrome";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,13 +30,13 @@ export const metadata: Metadata = {
     siteName: 'DevUrWeb',
     title: 'DevUrWeb | Jonathan Urquiza — Desarrollador Frontend',
     description: 'Portfolio de Jonathan Javier Urquiza, desarrollador web frontend en Buenos Aires, Argentina.',
-    images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: 'DevUrWeb — Portfolio de Jonathan Urquiza' }]
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'DevUrWeb — Portfolio de Jonathan Urquiza' }]
   },
   twitter: {
     card: 'summary_large_image',
     title: 'DevUrWeb | Jonathan Urquiza — Desarrollador Frontend',
     description: 'Portfolio de Jonathan Javier Urquiza, desarrollador web frontend en Buenos Aires, Argentina.',
-    images: ['/opengraph-image.png']
+    images: ['/opengraph-image']
   }
 };
 
@@ -51,7 +50,7 @@ const websiteSchema = {
   "author": {
     "@type": "Person",
     "name": "Jonathan Javier Urquiza",
-    "url": `${siteUrl}/resume`
+    "url": `${siteUrl}/#perfil`
   }
 };
 

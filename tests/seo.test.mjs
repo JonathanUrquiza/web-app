@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import test from 'node:test';
+
+const output = join(process.cwd(), '.next', 'server', 'app');
+const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://devurweb.com.ar').origin;
+const routes = [
+  ['/', 'index.html'],
+  ['/devweb', 'devweb.html'],
+  ['/devweb/proyect', 'devweb/proyect.html'],
+  ['/devweb/view', 'devweb/view.html'],
+  ['/resume/dashboard', 'resume/dashboard.html'],
+  ['/promociones', 'promociones.html'],
+  ['/promociones/front', 'promociones/front.html'],
+  ['/promociones/back', 'promociones/back.html'],
+  ['/promociones/web', 'promociones/web.html']
+];
+
+const readOutput = (file) => readFile(join(output, file), 'utf8');
+
+function tagAttributes(html, tag) {
+  return [...html.matchAll(new RegExp(`<${tag}\\s+[^>]*>`, 'g'))].map(([element]) =>
+    Object.fromEntries([...element.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]))
+  );
+}
+
+test('sitemap and robots use only the public, indexable routes', async () => {
+  const sitemap = await readOutput('sitemap.xml.body');
+  const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, value]) => value);
+  assert.deepEqual(locations, routes.map(([path]) => `${origin}${path}`));
+  assert.match(await readOutput('robots.txt.body'), new RegExp(`Sitemap: ${origin.replaceAll('.', '\\.')}\\/sitemap\\.xml`));
+});
+
+test('each indexable page has its own canonical URL and accurate social URL', async () => {
+  for (const [path, file] of routes) {
+    const html = await readOutput(file);
+    const canonical = tagAttributes(html, 'link').filter((tag) => tag.rel === 'canonical');
+    assert.equal(canonical.length, 1, path);
+    assert.equal(new URL(canonical[0].href).href, new URL(path, origin).href, path);
+    const meta = tagAttributes(html, 'meta');
+    const socialUrl = meta.find((tag) => tag.property === 'og:url');
+    assert.equal(new URL(socialUrl?.content).href, new URL(path, origin).href, path);
+    const image = meta.find((tag) => tag.name === 'twitter:image');
+    assert.equal(new URL(image?.content).origin, origin, path);
+    assert.ok(!image.content.includes('opengraph-image.png'), path);
+    assert.ok(!html.includes('http://localhost:3000'), path);
+  }
+});
+
+test('portfolio pages have distinct titles and social descriptions', async () => {
+  const pages = await Promise.all(['devweb.html', 'devweb/proyect.html', 'devweb/view.html'].map(readOutput));
+  const titles = pages.map((html) => html.match(/<title>(.*?)<\/title>/)?.[1]);
+  const socialTitles = pages.map((html) => tagAttributes(html, 'meta').find((tag) => tag.property === 'og:title')?.content);
+  assert.equal(new Set(titles).size, pages.length);
+  assert.equal(new Set(socialTitles).size, pages.length);
+});
