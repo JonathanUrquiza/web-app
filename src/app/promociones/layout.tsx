@@ -5,10 +5,10 @@ import PromoNav from '@/components/PromoNavbar/PromoNav';
 
 export const metadata: Metadata = {
   title: 'Promociones',
-  description: 'Servicios y promociones de desarrollo web ofrecidos por DevUrWeb — Jonathan Javier Urquiza.',
+  description: 'Servicios y promociones de desarrollo web ofrecidos por DevurWeb — Jonathan Javier Urquiza.',
   openGraph: {
-    title: 'Promociones | DevUrWeb',
-    description: 'Servicios y promociones de desarrollo web ofrecidos por DevUrWeb — Jonathan Javier Urquiza.',
+    title: 'Promociones | DevurWeb',
+    description: 'Servicios y promociones de desarrollo web ofrecidos por DevurWeb — Jonathan Javier Urquiza.',
     type: 'website'
   },
   robots: {

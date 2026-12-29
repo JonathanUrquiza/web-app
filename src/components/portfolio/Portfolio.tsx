@@ -188,7 +188,14 @@ export default function Portfolio() {
               <a href="https://github.com/JonathanUrquiza" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div className={styles.footerBottom}><span>© {new Date().getFullYear()} Jonathan Urquiza · {text.rights}</span><div><span>{text.otherPages}: </span><a href="/devweb">{text.examples}</a><a href="/promociones">{text.promotions}</a></div></div>
+          <div className={styles.footerBottom}>
+            <span>© 2026 DevurWeb · Jonathan Urquiza</span>
+            <nav className={styles.legalLinks} aria-label={language === 'es' ? 'Información legal' : 'Legal information'}>
+              <a href="/privacy">{text.privacy}</a>
+              <a href="/terms">{text.terms}</a>
+            </nav>
+            <div><span>{text.otherPages}: </span><a href="/devweb">{text.examples}</a><a href="/promociones">{text.promotions}</a></div>
+          </div>
         </div>
       </footer>
     </div>

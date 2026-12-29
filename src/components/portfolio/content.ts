@@ -109,7 +109,8 @@ export const content = {
     otherPages: 'Explorar páginas anteriores',
     examples: 'Ejemplos de desarrollo',
     promotions: 'Promociones',
-    rights: 'Portfolio profesional',
+    privacy: 'Política de Privacidad',
+    terms: 'Condiciones del Servicio',
     skip: 'Saltar al contenido',
   },
   en: {
@@ -222,7 +223,8 @@ export const content = {
     otherPages: 'Explore previous pages',
     examples: 'Development examples',
     promotions: 'Promotions',
-    rights: 'Professional portfolio',
+    privacy: 'Privacy Policy',
+    terms: 'Terms of Service',
     skip: 'Skip to content',
   },
 } as const

@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { siteUrl } from '../site-url';
 
-export const alt = 'Proyectos Web — DevUrWeb';
+export const alt = 'Proyectos Web — DevurWeb';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 

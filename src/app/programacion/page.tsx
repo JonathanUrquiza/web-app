@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Programación',
-  description: 'Próximamente — sección Programación de DevUrWeb.',
+  description: 'Próximamente — sección Programación de DevurWeb.',
   robots: {
     index: false,
     follow: false

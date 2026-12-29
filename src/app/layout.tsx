@@ -11,10 +11,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Jonathan Urquiza | Frontend & SRE-NOC",
-    template: "%s | DevUrWeb"
+    template: "%s | DevurWeb"
   },
   description: "Portfolio de Jonathan Javier Urquiza: experiencia en desarrollo frontend, operaciones SRE-NOC, observabilidad y automatización.",
-  keywords: ['Next.js', 'React', 'JavaScript', 'TypeScript', 'desarrollador web', 'frontend', 'Buenos Aires', 'Argentina', 'portfolio', 'DevUrWeb'],
+  keywords: ['Next.js', 'React', 'JavaScript', 'TypeScript', 'desarrollador web', 'frontend', 'Buenos Aires', 'Argentina', 'portfolio', 'DevurWeb'],
   authors: [{ name: 'Jonathan Javier Urquiza', url: 'https://www.linkedin.com/in/jonathan-urquiza-179a70119/' }],
   publisher: 'Jonathan Javier Urquiza',
   creator: 'Jonathan Javier Urquiza',
@@ -27,14 +27,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'es_AR',
     url: siteUrl,
-    siteName: 'DevUrWeb',
-    title: 'DevUrWeb | Jonathan Urquiza — Desarrollador Frontend',
+    siteName: 'DevurWeb',
+    title: 'DevurWeb | Jonathan Urquiza — Desarrollador Frontend',
     description: 'Portfolio de Jonathan Javier Urquiza, desarrollador web frontend en Buenos Aires, Argentina.',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'DevUrWeb — Portfolio de Jonathan Urquiza' }]
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'DevurWeb — Portfolio de Jonathan Urquiza' }]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DevUrWeb | Jonathan Urquiza — Desarrollador Frontend',
+    title: 'DevurWeb | Jonathan Urquiza — Desarrollador Frontend',
     description: 'Portfolio de Jonathan Javier Urquiza, desarrollador web frontend en Buenos Aires, Argentina.',
     images: ['/opengraph-image']
   }
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "DevUrWeb",
+  "name": "DevurWeb",
   "url": siteUrl,
   "description": "Portfolio de Jonathan Javier Urquiza, desarrollador web frontend en Buenos Aires, Argentina.",
   "inLanguage": "es-AR",

@@ -6,7 +6,7 @@ export function socialMetadata(
   path: string,
   image = '/opengraph-image'
 ): Pick<Metadata, 'openGraph' | 'twitter'> {
-  const socialTitle = title.endsWith(' | DevUrWeb') ? title : `${title} | DevUrWeb`;
+  const socialTitle = title.endsWith(' | DevurWeb') ? title : `${title} | DevurWeb`;
   return {
     openGraph: {
       type: 'website',

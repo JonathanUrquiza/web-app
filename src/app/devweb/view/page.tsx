@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function page() {
     return (
         <>
-        <h1 className="visually-hidden">Proyectos FreeCodeCamp — DevUrWeb</h1>
+        <h1 className="visually-hidden">Proyectos FreeCodeCamp — DevurWeb</h1>
         <GridContainer/>
         </>
   )

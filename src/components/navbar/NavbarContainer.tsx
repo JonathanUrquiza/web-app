@@ -19,12 +19,12 @@ export default function NavbarContainer() {
             <Navbar.Brand href="/" className="d-flex align-items-center gap-2">
               <Image
                 src={Logo}
-                alt="DevUrWeb logo"
+                alt="DevurWeb logo"
                 width={40}
                 height={40}
                 priority
               />
-              <span className='text-info'>Dev</span><span className="text-warning">Ur</span><span className='text-info'>Web</span>
+              <span className='text-info'>Dev</span><span className="text-warning">ur</span><span className='text-info'>Web</span>
             </Navbar.Brand>
             <Navbar.Toggle aria-controls="basic-navbar-nav" />
             <Navbar.Collapse id="basic-navbar-nav">

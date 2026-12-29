@@ -6,7 +6,7 @@ import { socialMetadata } from '../../social-metadata'
 
 const description = 'Soluciones web fullstack end-to-end: sitios institucionales, e-commerce y apps a medida con Next.js y Node.js. Precios en ARS — Jonathan Javier Urquiza.'
 export const metadata: Metadata = {
-  title: 'Web Completa | DevUrWeb',
+  title: 'Web Completa | DevurWeb',
   description,
   alternates: { canonical: '/promociones/web' },
   ...socialMetadata('Web Completa', description, '/promociones/web'),

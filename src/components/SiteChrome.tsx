@@ -7,7 +7,7 @@ import ThemeSwitcher from '@/components/ui/ThemeSwitcher/ThemeSwitcher'
 
 export default function SiteChrome({ position }: { position: 'before' | 'after' }) {
   const pathname = usePathname()
-  if (pathname === '/') return null
+  if (pathname === '/' || pathname === '/privacy' || pathname === '/terms') return null
 
   return position === 'before' ? <NavbarContainer /> : (
     <>

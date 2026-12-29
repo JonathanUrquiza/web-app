@@ -11,7 +11,9 @@ const routes = [
   ['/promociones', 'promociones.html'],
   ['/promociones/front', 'promociones/front.html'],
   ['/promociones/back', 'promociones/back.html'],
-  ['/promociones/web', 'promociones/web.html']
+  ['/promociones/web', 'promociones/web.html'],
+  ['/privacy', 'privacy.html'],
+  ['/terms', 'terms.html']
 ];
 const incompleteRoutes = [
   ['/devweb/proyect', 'devweb/proyect.html'],
@@ -68,6 +70,15 @@ test('portfolio pages have distinct titles and social descriptions', async () =>
   const socialTitles = pages.map((html) => tagAttributes(html, 'meta').find((tag) => tag.property === 'og:title')?.content);
   assert.equal(new Set(titles).size, pages.length);
   assert.equal(new Set(socialTitles).size, pages.length);
+});
+
+test('homepage and legal pages show the DevurWeb brand and legal links', async () => {
+  for (const file of ['index.html', 'privacy.html', 'terms.html']) {
+    const html = await readOutput(file);
+    assert.match(html, /© 2026 DevurWeb · Jonathan Urquiza/, file);
+    assert.match(html, /href="\/privacy"[^>]*>Política de Privacidad</, file);
+    assert.match(html, /href="\/terms"[^>]*>Condiciones del Servicio</, file);
+  }
 });
 
 test('service links describe their destinations', async () => {

@@ -24,7 +24,7 @@ const breadcrumbSchema = {
   ]
 };
 
-const description = 'Proyectos y trabajos de desarrollo web frontend de Jonathan Javier Urquiza — DevUrWeb.';
+const description = 'Proyectos y trabajos de desarrollo web frontend de Jonathan Javier Urquiza — DevurWeb.';
 
 export const metadata: Metadata = {
   title: 'Portafolio',

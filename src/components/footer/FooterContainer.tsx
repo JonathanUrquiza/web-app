@@ -1,17 +1,11 @@
 'use client'
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import 'bootstrap/dist/css/bootstrap.css'
 import Link from 'next/link'
 import Image from 'next/image'
 import Logo from '@/assets/Logo/Logo.png'
 
 export default function FooterContainer() {
-  const [currentYear, setCurrentYear] = useState<number>(2022)
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear())
-  }, [])
-
   return (
     <>
       <footer className="bg-dark text-light">
@@ -25,7 +19,7 @@ export default function FooterContainer() {
                 <Image src={Logo} alt="Logo" width={50} height={50} />
                 <span className="fs-4 fw-bold">
                   <span className="text-info">Dev</span>
-                  <span className="text-warning">Ur</span>
+                  <span className="text-warning">ur</span>
                   <span className="text-info">Web</span>
                 </span>
               </div>
@@ -77,9 +71,13 @@ export default function FooterContainer() {
         {/* Bottom bar */}
         <div className="border-top border-secondary">
           <div className="container py-3 text-center">
-            <small className="text-secondary">
-              &copy; 2022 &ndash; {currentYear} Jonathan Javier Urquiza. Todos los derechos reservados.
+            <small className="text-secondary d-block">
+              &copy; 2026 DevurWeb · Jonathan Urquiza
             </small>
+            <nav className="small d-flex flex-wrap justify-content-center gap-3 mt-2" aria-label="Información legal">
+              <Link href="/privacy" className="text-light">Política de Privacidad</Link>
+              <Link href="/terms" className="text-light">Condiciones del Servicio</Link>
+            </nav>
           </div>
         </div>
       </footer>

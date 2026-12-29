@@ -3,7 +3,7 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { socialMetadata } from '../../social-metadata'
 
-const description = 'Proyectos de desarrollo web frontend de Jonathan Urquiza en DevUrWeb.'
+const description = 'Proyectos de desarrollo web frontend de Jonathan Urquiza en DevurWeb.'
 export const metadata: Metadata = {
   title: 'Proyectos web',
   description,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function page() {
   return (
     <>
-    <h1 className="visually-hidden">Proyectos Web — DevUrWeb</h1>
+    <h1 className="visually-hidden">Proyectos Web — DevurWeb</h1>
     <GridCardContainer/>
     </>
   )

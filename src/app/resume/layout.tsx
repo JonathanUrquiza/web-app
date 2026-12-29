@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   title: 'Currículum',
   description: 'Currículum vitae de Jonathan Javier Urquiza, desarrollador web frontend con experiencia en React, Next.js y TypeScript.',
   openGraph: {
-    title: 'Currículum | DevUrWeb',
+    title: 'Currículum | DevurWeb',
     description: 'CV completo de Jonathan Urquiza — experiencia, formación y habilidades.',
     type: 'profile'
   }

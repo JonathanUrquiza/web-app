@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/promociones',
     '/promociones/front',
     '/promociones/back',
-    '/promociones/web'
+    '/promociones/web',
+    '/privacy',
+    '/terms'
   ].map((path) => ({ url: `${siteUrl}${path}` }));
 }

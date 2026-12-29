@@ -6,7 +6,7 @@ import { socialMetadata } from '../../social-metadata'
 
 const description = 'Servicios de desarrollo frontend: landing pages, sitios web y rediseños con React, Next.js y Tailwind CSS. Precios en ARS — Jonathan Javier Urquiza.'
 export const metadata: Metadata = {
-  title: 'Frontend Development | DevUrWeb',
+  title: 'Frontend Development | DevurWeb',
   description,
   alternates: { canonical: '/promociones/front' },
   ...socialMetadata('Frontend Development', description, '/promociones/front'),

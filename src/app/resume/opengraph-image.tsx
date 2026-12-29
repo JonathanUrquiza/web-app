@@ -53,7 +53,7 @@ export default function Image() {
             gap: 16,
           }}
         >
-          {['LinkedIn', 'GitHub', 'DevUrWeb'].map((label) => (
+          {['LinkedIn', 'GitHub', 'DevurWeb'].map((label) => (
             <div
               key={label}
               style={{
