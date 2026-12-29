@@ -8,13 +8,15 @@ const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://devurweb.com
 const routes = [
   ['/', 'index.html'],
   ['/devweb', 'devweb.html'],
-  ['/devweb/proyect', 'devweb/proyect.html'],
-  ['/devweb/view', 'devweb/view.html'],
   ['/resume/dashboard', 'resume/dashboard.html'],
   ['/promociones', 'promociones.html'],
   ['/promociones/front', 'promociones/front.html'],
   ['/promociones/back', 'promociones/back.html'],
   ['/promociones/web', 'promociones/web.html']
+];
+const incompleteRoutes = [
+  ['/devweb/proyect', 'devweb/proyect.html'],
+  ['/devweb/view', 'devweb/view.html']
 ];
 
 const readOutput = (file) => readFile(join(output, file), 'utf8');
@@ -32,8 +34,8 @@ test('sitemap and robots use only the public, indexable routes', async () => {
   assert.match(await readOutput('robots.txt.body'), new RegExp(`Sitemap: ${origin.replaceAll('.', '\\.')}\\/sitemap\\.xml`));
 });
 
-test('each indexable page has its own canonical URL and accurate social URL', async () => {
-  for (const [path, file] of routes) {
+test('each page has its own canonical URL and accurate social URL', async () => {
+  for (const [path, file] of [...routes, ...incompleteRoutes]) {
     const html = await readOutput(file);
     const canonical = tagAttributes(html, 'link').filter((tag) => tag.rel === 'canonical');
     assert.equal(canonical.length, 1, path);
@@ -41,10 +43,22 @@ test('each indexable page has its own canonical URL and accurate social URL', as
     const meta = tagAttributes(html, 'meta');
     const socialUrl = meta.find((tag) => tag.property === 'og:url');
     assert.equal(new URL(socialUrl?.content).href, new URL(path, origin).href, path);
+    const ogImage = meta.find((tag) => tag.property === 'og:image');
+    assert.ok(ogImage?.content, `${path}: missing Open Graph image`);
+    assert.equal(new URL(ogImage.content).origin, origin, path);
     const image = meta.find((tag) => tag.name === 'twitter:image');
     assert.equal(new URL(image?.content).origin, origin, path);
     assert.ok(!image.content.includes('opengraph-image.png'), path);
     assert.ok(!html.includes('http://localhost:3000'), path);
+  }
+});
+
+test('incomplete project pages remain accessible but are marked noindex, follow', async () => {
+  for (const [path, file] of incompleteRoutes) {
+    const meta = tagAttributes(await readOutput(file), 'meta');
+    assert.equal(meta.find((tag) => tag.name === 'robots')?.content, 'noindex, follow', path);
+    const googlebot = meta.find((tag) => tag.name === 'googlebot')?.content;
+    assert.ok(!googlebot || googlebot.includes('noindex'), path);
   }
 });
 

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Proyectos de freeCodeCamp',
   description,
   alternates: { canonical: '/devweb/view' },
+  robots: { index: false, follow: true },
   ...socialMetadata('Proyectos de freeCodeCamp', description, '/devweb/view', '/devweb/opengraph-image')
 }
 

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Proyectos web',
   description,
   alternates: { canonical: '/devweb/proyect' },
+  robots: { index: false, follow: true },
   ...socialMetadata('Proyectos web', description, '/devweb/proyect', '/devweb/opengraph-image')
 }
 

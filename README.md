@@ -39,6 +39,11 @@ apuntar a localhost. Después de desplegar, verificá el sitemap y enviá
 Para comprobar los metadatos generados, ejecutá `npm run build` y después
 `npm run test:seo` con la misma variable de entorno usada en la compilación.
 
+Las rutas `/devweb/proyect` y `/devweb/view` permanecen accesibles, pero están
+marcadas `noindex, follow` y excluidas del sitemap porque contienen ejemplos
+incompletos. Al reemplazarlos por proyectos reales, revisá su indexación y
+volvé a añadir las páginas al sitemap si corresponde.
+
 Las redirecciones de HTTP y del dominio `www` al dominio HTTPS preferido deben
 configurarse en la infraestructura que recibe esas solicitudes y verificarse
 después del despliegue. No se configuran mediante esta variable.
