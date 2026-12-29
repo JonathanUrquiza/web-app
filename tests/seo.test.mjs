@@ -80,3 +80,21 @@ test('service links describe their destinations', async () => {
     assert.ok(html.includes(`href="${path}">Ver precios de ${name}</a>`), path);
   }
 });
+
+test('homepage exposes project and infrastructure descriptions to crawlers', async () => {
+  const html = await readOutput('index.html');
+  assert.match(html, /id="proyectos"/);
+  assert.match(html, /Marketplace con sistemas distribuidos/);
+  assert.match(html, /Sistema de fiscalización electoral/);
+  assert.match(html, /Gestión de redes, permisos y puertos/);
+});
+
+test('homepage exposes the SRE experience and responsibilities in its main content', async () => {
+  const main = (await readOutput('index.html')).split('</main>')[0];
+  assert.match(main, /especialista en confiabilidad y operaciones de sistemas/);
+  assert.match(main, /Mercado Libre y Mercado Pago/);
+  assert.match(main, /Observabilidad y monitoreo de tráfico/);
+  assert.match(main, /Gestión de incidentes en tiempo real/);
+  assert.match(main, /Automatización e Ingeniería SRE con IA/);
+  assert.match(main, /NotebookLM/);
+});

@@ -93,7 +93,20 @@
 .job ul { list-style: none; padding: 0; margin: 0; color: var(--muted); font-size: .87rem; }
 .job li { position: relative; padding-left: 1rem; margin: .4rem 0; }
 .job li::before { content: '·'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.jobMain .jobIntro, .jobMain .jobClosing { color: var(--muted); font-size: .87rem; line-height: 1.7; margin: 0 0 1rem; }
+.jobMain .jobClosing { margin: 1.25rem 0 0; }
+.jobDetailsTitle { font-size: .9rem; margin: 1.25rem 0 .75rem; }
+.jobDetails li + li { margin-top: 1rem; }
+.jobDetails strong { color: var(--text); }
 .date { color: var(--muted); font-size: .75rem; text-align: right; white-space: nowrap; }
+.projectsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.projectCard { background: var(--surface); border: 1px solid var(--border); border-radius: .5rem; padding: 2rem; }
+.projectCard h3 { font-size: 1.35rem; letter-spacing: -.03em; margin: .8rem 0 1rem; }
+.projectCard > p:not(.sectionLabel) { color: var(--muted); font-size: .87rem; }
+.projectCard .projectTech { margin-top: 1.5rem !important; font-size: .75rem !important; }
+.infrastructure { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1.5rem; }
+.infrastructure h3 { font-size: 1rem; margin-bottom: .6rem; }
+.infrastructure p { color: var(--muted); font-size: .87rem; }
 .educationGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .degreeCard, .courseCard { background: var(--surface); border: 1px solid var(--border); border-radius: .5rem; padding: 2rem; }
 .degreeIcon { display: block; color: var(--accent); font-size: 2.5rem; margin: 1.5rem 0; }
@@ -117,7 +130,7 @@
 @media (max-width: 760px) {
   .headerInner { flex-wrap: wrap; gap: .8rem; padding: 1rem 0; min-height: auto; }
   .brand { margin-right: auto; }
-  .nav { order: 3; width: 100%; justify-content: space-between; gap: .7rem; padding-top: .6rem; font-size: .78rem; }
+  .nav { order: 3; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: .7rem; padding-top: .6rem; font-size: .78rem; }
   .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 4rem; padding-bottom: 4rem; }
   .hero h1 { font-size: clamp(2.8rem, 10vw, 4.5rem); }
   .location { margin-top: 2rem !important; }
@@ -130,7 +143,7 @@
   .date { grid-column: 2; grid-row: 1; text-align: left; }
   .jobMain { grid-column: 2; }
   .jobNumber { grid-row: 1 / 3; }
-  .educationGrid { grid-template-columns: 1fr; }
+  .educationGrid, .projectsGrid { grid-template-columns: 1fr; }
   .footerTop, .footerBottom { flex-direction: column; }
 }
 

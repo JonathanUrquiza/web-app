@@ -57,7 +57,8 @@ export default function Portfolio() {
           <nav className={styles.nav} aria-label={language === 'es' ? 'Navegación principal' : 'Main navigation'}>
             <a href="#perfil">{text.nav[0]}</a>
             <a href="#experiencia">{text.nav[1]}</a>
-            <a href="#formacion">{text.nav[2]}</a>
+            <a href="#proyectos">{text.nav[2]}</a>
+            <a href="#formacion">{text.nav[3]}</a>
           </nav>
           <div className={styles.controls}>
             <button type="button" className={styles.languageButton} onClick={toggleLanguage} aria-label={text.language}>
@@ -115,11 +116,49 @@ export default function Portfolio() {
               {text.jobs.map((job, index) => (
                 <article className={styles.job} key={job.company}>
                   <div className={styles.jobNumber}>0{index + 1} <span aria-hidden="true">↗</span></div>
-                  <div className={styles.jobMain}><p className={styles.company}>{job.company}</p><h3>{job.role}</h3><ul>{job.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></div>
+                  <div className={styles.jobMain}>
+                    <p className={styles.company}>{job.company}</p>
+                    <h3>{job.role}</h3>
+                    {'intro' in job && job.intro.map(paragraph => <p className={styles.jobIntro} key={paragraph}>{paragraph}</p>)}
+                    {'responsibilities' in job ? (
+                      <>
+                        <h4 className={styles.jobDetailsTitle}>{job.responsibilitiesTitle}</h4>
+                        <ul className={styles.jobDetails}>
+                          {job.responsibilities.map(item => (
+                            <li key={item.title}><strong>{item.title}:</strong> {item.description}</li>
+                          ))}
+                        </ul>
+                        <p className={styles.jobClosing}>{job.closing}</p>
+                      </>
+                    ) : (
+                      <ul>{job.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>
+                    )}
+                  </div>
                   <p className={styles.date}>{job.date}</p>
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="proyectos" className={`${styles.container} ${styles.section}`}>
+          <div className={styles.sectionHeading}>
+            <div><p className={styles.sectionLabel}>{text.projectsLabel}</p><h2>{text.projectsTitle}</h2></div>
+            <p>{text.projectsIntro}</p>
+          </div>
+          <div className={styles.projectsGrid}>
+            {text.projects.map(project => (
+              <article className={styles.projectCard} key={project.title}>
+                <p className={styles.sectionLabel}>{project.status}</p>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <p className={styles.projectTech}>{project.technologies}</p>
+              </article>
+            ))}
+          </div>
+          <div className={styles.infrastructure}>
+            <h3>{text.infrastructureTitle}</h3>
+            <p>{text.infrastructureText}</p>
           </div>
         </section>
 

@@ -1,6 +1,6 @@
 export const content = {
   es: {
-    nav: ['Perfil', 'Experiencia', 'Formación'],
+    nav: ['Perfil', 'Experiencia', 'Proyectos', 'Formación'],
     themeDark: 'Activar modo oscuro',
     themeLight: 'Activar modo claro',
     language: 'Switch to English',
@@ -32,11 +32,26 @@ export const content = {
         role: 'Operador SRE-NOC para Mercado Libre',
         company: 'Voolkia · Remoto',
         date: 'Jun 2025 — Dic 2026',
-        bullets: [
-          'Monitoreo de la wallet y el marketplace con Grafana, Datadog y New Relic.',
-          'Gestión de incidentes y eventos con afectación al servicio (ECAS), análisis de alertas y documentación.',
-          'Desarrollo de herramientas y automatización de flujos con n8n y agentes de IA.',
+        intro: [
+          'Soy especialista en confiabilidad y operaciones de sistemas (SRE / NOC) con experiencia asegurando la disponibilidad y el rendimiento de plataformas digitales de altísima escala y misión crítica.',
+          'Durante un año y medio trabajé a través de Voolkia asignado al proyecto de Mercado Libre y Mercado Pago, operando en el turno nocturno (00:00 a 08:00 hs). En ese ecosistema, mi foco principal fue garantizar la continuidad operativa de los servicios financieros y de e-commerce, gestionando el tráfico nocturno y dando soporte a ventanas críticas de mantenimiento.',
         ],
+        responsibilitiesTitle: 'Mis responsabilidades y aportes principales',
+        responsibilities: [
+          {
+            title: 'Observabilidad y monitoreo de tráfico',
+            description: 'Supervisión continua en tiempo real de métricas, logs, alertas de tráfico y salud de servicios utilizando Datadog, Grafana, New Relic y el IDP interno de Mercado Libre.',
+          },
+          {
+            title: 'Gestión de incidentes en tiempo real',
+            description: 'Primera línea de defensa ante degradaciones o caídas. Coordinación de salas de crisis (war rooms) en Google Meet, escalamiento con equipos de ingeniería, comunicación directa por correo con proveedores externos y reportes ejecutivos y de traspaso (handover) en Slack y Google Workspace.',
+          },
+          {
+            title: 'Automatización e Ingeniería SRE con IA',
+            description: 'Enfoque proactivo para eliminar tareas repetitivas (toil). Creación de flujos automatizados con n8n y desarrollo de herramientas internas asistidas por inteligencia artificial utilizando Claude Code, Codex, Copilot y Cursor, además de NotebookLM para el análisis y síntesis de documentación técnica e incidentes.',
+          },
+        ],
+        closing: 'Me motiva mantener los sistemas estables bajo presión, optimizar la operación mediante código y automatización, y seguir creciendo en entornos cloud de alta demanda. Siempre abierto a conectar y conversar sobre oportunidades en SRE, Cloud Operations, DevOps e Infraestructura.',
       },
       {
         role: 'Desarrollador frontend (PHP)',
@@ -57,7 +72,26 @@ export const content = {
         ],
       },
     ],
-    educationLabel: '03 / FORMACIÓN',
+    projectsLabel: '03 / PROYECTOS',
+    projectsTitle: 'Del desarrollo a la infraestructura.',
+    projectsIntro: 'Proyectos reales presentados de forma general.',
+    projects: [
+      {
+        title: 'Marketplace con sistemas distribuidos',
+        status: 'En desarrollo',
+        description: 'Marketplace con interfaz web y servicios independientes para identidad, catálogo y contenido público. Incluye registro por correo y gestión de borradores de publicaciones.',
+        technologies: 'Next.js · TypeScript · Django · PostgreSQL · Docker',
+      },
+      {
+        title: 'Sistema de fiscalización electoral',
+        status: 'Aplicación monolítica',
+        description: 'Aplicación web con backend y base de datos para organizar usuarios, roles y zonas, registrar actividad y consultar documentación.',
+        technologies: 'Node.js · Express · Sequelize · MySQL / MariaDB',
+      },
+    ],
+    infrastructureTitle: 'Infraestructura y acceso',
+    infrastructureText: 'Gestión de redes, permisos y puertos; configuración de un servidor local y acceso remoto mediante un túnel.',
+    educationLabel: '04 / FORMACIÓN',
     educationTitle: 'Aprender es parte del camino.',
     degreeLabel: 'EDUCACIÓN',
     degree: 'Tecnicatura Superior en Análisis de Sistemas',
@@ -79,7 +113,7 @@ export const content = {
     skip: 'Saltar al contenido',
   },
   en: {
-    nav: ['About', 'Experience', 'Education'],
+    nav: ['About', 'Experience', 'Projects', 'Education'],
     themeDark: 'Switch to dark mode',
     themeLight: 'Switch to light mode',
     language: 'Cambiar a español',
@@ -111,11 +145,26 @@ export const content = {
         role: 'SRE-NOC Operator for Mercado Libre',
         company: 'Voolkia · Remote',
         date: 'Jun 2025 — Dec 2026',
-        bullets: [
-          'Monitored wallet and marketplace metrics with Grafana, Datadog and New Relic.',
-          'Managed incidents and service-impacting events (ECAS), analyzed alerts and documented procedures.',
-          'Built workplace tools and automated workflows with n8n and AI agents.',
+        intro: [
+          'I specialize in site reliability and systems operations (SRE / NOC), with experience supporting the availability and performance of large-scale, mission-critical digital platforms.',
+          'For a year and a half, I worked through Voolkia on the Mercado Libre and Mercado Pago project, operating the overnight shift (00:00 to 08:00). My main focus was maintaining operational continuity for financial and e-commerce services, monitoring overnight traffic and supporting critical maintenance windows.',
         ],
+        responsibilitiesTitle: 'Main responsibilities and contributions',
+        responsibilities: [
+          {
+            title: 'Observability and traffic monitoring',
+            description: 'Continuous, real-time monitoring of metrics, logs, traffic alerts, and service health using Datadog, Grafana, New Relic, and Mercado Libre’s internal IDP.',
+          },
+          {
+            title: 'Real-time incident management',
+            description: 'First-line response to service degradation or outages. Coordinating incident war rooms in Google Meet, escalating to engineering teams, communicating directly with external providers by email, and preparing executive and handover reports in Slack and Google Workspace.',
+          },
+          {
+            title: 'Automation and AI-assisted SRE engineering',
+            description: 'A proactive approach to reducing repetitive work (toil). Creating automated workflows with n8n and developing AI-assisted internal tools with Claude Code, Codex, Copilot, and Cursor, as well as using NotebookLM to analyze and summarize technical documentation and incidents.',
+          },
+        ],
+        closing: 'I am motivated by keeping systems stable under pressure, improving operations through code and automation, and continuing to grow in demanding cloud environments. I am always open to connecting and discussing opportunities in SRE, Cloud Operations, DevOps, and Infrastructure.',
       },
       {
         role: 'Frontend Developer (PHP)',
@@ -136,7 +185,26 @@ export const content = {
         ],
       },
     ],
-    educationLabel: '03 / EDUCATION',
+    projectsLabel: '03 / PROJECTS',
+    projectsTitle: 'From development to infrastructure.',
+    projectsIntro: 'Real projects presented in general terms.',
+    projects: [
+      {
+        title: 'Distributed marketplace',
+        status: 'In development',
+        description: 'A marketplace with a web interface and independent services for identity, catalog, and public content. It includes email registration and listing draft management.',
+        technologies: 'Next.js · TypeScript · Django · PostgreSQL · Docker',
+      },
+      {
+        title: 'Election oversight system',
+        status: 'Monolithic application',
+        description: 'A web application with a backend and database to organize users, roles, and areas, record activity, and access documentation.',
+        technologies: 'Node.js · Express · Sequelize · MySQL / MariaDB',
+      },
+    ],
+    infrastructureTitle: 'Infrastructure and access',
+    infrastructureText: 'Management of networks, permissions, and ports; configuration of a local server and remote access through a tunnel.',
+    educationLabel: '04 / EDUCATION',
     educationTitle: 'Learning is part of the journey.',
     degreeLabel: 'EDUCATION',
     degree: 'Higher Technical Degree in Systems Analysis',

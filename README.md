@@ -2,7 +2,8 @@
 
 Portfolio profesional desarrollado con Next.js, React y TypeScript.
 
-La portada presenta experiencia, formación y certificaciones en español e inglés.
+La portada presenta experiencia, proyectos, infraestructura, formación y
+certificaciones en español e inglés.
 Los controles de idioma y tema claro/oscuro conservan la preferencia en el
 navegador. El contenido de la portada se mantiene en
 [`src/components/portfolio/content.ts`](src/components/portfolio/content.ts).
