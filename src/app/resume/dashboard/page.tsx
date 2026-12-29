@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Habilidades',
   description,
   alternates: { canonical: '/resume/dashboard' },
+  robots: { index: false, follow: true },
   ...socialMetadata('Habilidades', description, '/resume/dashboard', '/resume/opengraph-image')
 }
 

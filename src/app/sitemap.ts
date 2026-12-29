@@ -5,7 +5,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     '/',
     '/devweb',
-    '/resume/dashboard',
     '/promociones',
     '/promociones/front',
     '/promociones/back',

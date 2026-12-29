@@ -8,7 +8,6 @@ const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://devurweb.com
 const routes = [
   ['/', 'index.html'],
   ['/devweb', 'devweb.html'],
-  ['/resume/dashboard', 'resume/dashboard.html'],
   ['/promociones', 'promociones.html'],
   ['/promociones/front', 'promociones/front.html'],
   ['/promociones/back', 'promociones/back.html'],
@@ -16,7 +15,8 @@ const routes = [
 ];
 const incompleteRoutes = [
   ['/devweb/proyect', 'devweb/proyect.html'],
-  ['/devweb/view', 'devweb/view.html']
+  ['/devweb/view', 'devweb/view.html'],
+  ['/resume/dashboard', 'resume/dashboard.html']
 ];
 
 const readOutput = (file) => readFile(join(output, file), 'utf8');
@@ -53,7 +53,7 @@ test('each page has its own canonical URL and accurate social URL', async () => 
   }
 });
 
-test('incomplete project pages remain accessible but are marked noindex, follow', async () => {
+test('excluded pages remain accessible but are marked noindex, follow', async () => {
   for (const [path, file] of incompleteRoutes) {
     const meta = tagAttributes(await readOutput(file), 'meta');
     assert.equal(meta.find((tag) => tag.name === 'robots')?.content, 'noindex, follow', path);

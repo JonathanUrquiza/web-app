@@ -44,6 +44,10 @@ marcadas `noindex, follow` y excluidas del sitemap porque contienen ejemplos
 incompletos. Al reemplazarlos por proyectos reales, revisá su indexación y
 volvé a añadir las páginas al sitemap si corresponde.
 
+La ruta `/resume/dashboard` también permanece accesible con `noindex, follow`
+y fuera del sitemap, mientras se revisan y actualizan sus datos. Cuando esté
+lista, revisá su indexación y volvé a incluirla en el sitemap si corresponde.
+
 Las redirecciones de HTTP y del dominio `www` al dominio HTTPS preferido deben
 configurarse en la infraestructura que recibe esas solicitudes y verificarse
 después del despliegue. No se configuran mediante esta variable.
